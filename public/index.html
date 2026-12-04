@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1e1833">
+    <meta name="description" content="Complete the PRECON Engineering Services recruitment aptitude test.">
+    <title>Recruitment Aptitude Test | PRECON</title>
+    <link rel="icon" href="/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <!-- ============ LOADING ============ -->
+    <div id="boot" class="boot" aria-live="polite"><img src="/logo.png" alt=""><span>Loading assessment…</span></div>
+
+    <!-- ============ INTRO / LOGIN ============ -->
+    <div id="intro" class="intro" hidden>
+      <section class="intro-hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <a class="brand brand-light" href="/" aria-label="PRECON home">
+          <img src="/logo.png" alt="">
+          <span>PRECON<small>ENGINEERING SERVICES</small></span>
+        </a>
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>Recruitment aptitude test</p>
+          <h1>Show us how you <em>think</em>, solve and <em>engineer.</em></h1>
+          <p class="hero-lede">A focused 60-minute assessment across five subject areas. Read each question carefully and choose the best answer.</p>
+          <dl class="hero-facts">
+            <div><dt>Questions</dt><dd>50</dd></div>
+            <div><dt>Sections</dt><dd>05</dd></div>
+            <div><dt>Minutes</dt><dd>60</dd></div>
+          </dl>
+          <ul class="hero-sections" aria-label="Subject areas">
+            <li><b>01</b>Quantitative Aptitude</li>
+            <li><b>02</b>Logical Reasoning</li>
+            <li><b>03</b>English &amp; Communication</li>
+            <li><b>04</b>General Engineering</li>
+            <li><b>05</b>Strength of Materials</li>
+          </ul>
+        </div>
+        <p class="hero-foot">© PRECON Engineering Services · Candidate assessment portal</p>
+      </section>
+
+      <section class="intro-panel">
+        <div class="login-card">
+          <p class="card-step">Step 1 of 2 · Candidate details</p>
+          <h2>Sign in to begin</h2>
+          <p class="card-sub">Enter your details exactly as they should appear on your result.</p>
+          <form id="start-form" novalidate>
+            <div class="field">
+              <label for="candidate-name">Full name</label>
+              <input id="candidate-name" name="name" type="text" maxlength="100" placeholder="e.g. Arun Kumar" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="candidate-college">College</label>
+              <input id="candidate-college" name="college" type="text" maxlength="150" placeholder="College / institution name" autocomplete="organization" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="candidate-department">Department</label>
+                <input id="candidate-department" name="department" type="text" maxlength="100" placeholder="e.g. Mechanical" list="department-list" required>
+                <datalist id="department-list">
+                  <option value="Mechanical"></option>
+                  <option value="Civil"></option>
+                  <option value="EEE"></option>
+                  <option value="ECE"></option>
+                  <option value="CSE"></option>
+                  <option value="IT"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="candidate-date">Date</label>
+                <input id="candidate-date" name="date" type="date" required>
+              </div>
+            </div>
+
+            <div class="rules">
+              <p class="rules-title">Before you start</p>
+              <ul>
+                <li>The 60-minute timer starts as soon as you begin and keeps running if the page is refreshed.</li>
+                <li>Your answers are saved automatically. You can move between questions and change answers anytime.</li>
+                <li>Do not switch tabs or open other windows — this is recorded.</li>
+                <li>The test is submitted automatically when time runs out.</li>
+              </ul>
+              <label class="check"><input id="accept-rules" type="checkbox" required><span>I have read the instructions and I am ready to begin.</span></label>
+            </div>
+
+            <button id="start-button" class="btn btn-primary btn-block" type="submit"><span>Start assessment</span><span aria-hidden="true">→</span></button>
+            <p id="start-error" class="error" role="alert"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ TEST ============ -->
+    <div id="test-view" class="test" hidden>
+      <header class="test-bar">
+        <a class="brand" href="/" aria-label="PRECON" tabindex="-1">
+          <img src="/logo.png" alt="">
+          <span>PRECON<small>APTITUDE TEST</small></span>
+        </a>
+        <div class="bar-candidate">
+          <span id="candidate-initials" class="avatar" aria-hidden="true">C</span>
+          <div><strong id="candidate-greeting"></strong><small id="candidate-meta"></small></div>
+        </div>
+        <div class="bar-right">
+          <span id="save-status" class="save-status" aria-live="polite">All changes saved</span>
+          <div id="timer" class="timer" role="timer" aria-label="Time remaining">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span id="time-remaining">60:00</span>
+          </div>
+          <button id="open-review" class="btn btn-dark" type="button">Finish test</button>
+        </div>
+        <div class="bar-progress" aria-hidden="true"><span id="progress-fill"></span></div>
+      </header>
+
+      <nav id="section-tabs" class="section-tabs" aria-label="Test sections"></nav>
+
+      <main class="test-main">
+        <section class="question-card" aria-live="polite">
+          <div class="q-head">
+            <span class="q-badge">Question <strong id="question-number">1</strong> <span>of <span id="question-total">50</span></span></span>
+            <span id="question-section" class="q-section"></span>
+          </div>
+          <h1 id="question-text" class="q-text"></h1>
+          <fieldset id="answer-options" class="options">
+            <legend class="sr-only">Choose one answer</legend>
+          </fieldset>
+          <div class="q-tools">
+            <button id="flag-question" class="chip-btn" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Mark for review</span>
+            </button>
+            <button id="clear-answer" class="chip-btn" type="button">Clear answer</button>
+            <span class="kbd-hint">Tip: press <kbd>A</kbd>–<kbd>D</kbd> to answer, <kbd>←</kbd> <kbd>→</kbd> to move</span>
+          </div>
+          <div class="q-foot">
+            <button id="previous-question" class="btn btn-ghost" type="button"><span aria-hidden="true">←</span> Previous</button>
+            <button id="next-question" class="btn btn-primary" type="button"><span>Save &amp; next</span><span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <aside class="palette" aria-label="Question palette">
+          <div class="palette-head">
+            <h2>Question palette</h2>
+            <span id="answered-count" class="pill">0 / 50 answered</span>
+          </div>
+          <div id="palette-groups" class="palette-groups"></div>
+          <ul class="legend">
+            <li><i class="lg-answered"></i>Answered</li>
+            <li><i class="lg-flagged"></i>Marked for review</li>
+            <li><i class="lg-empty"></i>Not answered</li>
+            <li><i class="lg-current"></i>Current</li>
+          </ul>
+        </aside>
+      </main>
+    </div>
+
+    <!-- ============ REVIEW DIALOG ============ -->
+    <dialog id="review-dialog" class="dialog" aria-labelledby="review-title">
+      <div class="dialog-body">
+        <p class="card-step">Step 2 of 2 · Review</p>
+        <h2 id="review-title">Ready to submit?</h2>
+        <p id="review-message" class="card-sub"></p>
+        <div class="review-stats">
+          <div><strong id="review-answered">0</strong><span>Answered</span></div>
+          <div><strong id="review-unanswered">0</strong><span>Not answered</span></div>
+          <div><strong id="review-flagged">0</strong><span>Marked for review</span></div>
+        </div>
+        <table class="review-table">
+          <thead><tr><th>Section</th><th>Answered</th><th>Marked</th></tr></thead>
+          <tbody id="review-rows"></tbody>
+        </table>
+        <p id="review-error" class="error" role="alert"></p>
+      </div>
+      <div class="dialog-actions">
+        <button id="review-back" class="btn btn-ghost" type="button">Back to questions</button>
+        <button id="review-submit" class="btn btn-primary" type="button"><span>Submit assessment</span><span aria-hidden="true">→</span></button>
+      </div>
+    </dialog>
+
+    <!-- ============ RESULT ============ -->
+    <div id="result-view" class="result" hidden>
+      <div class="result-card">
+        <img class="result-logo" src="/logo.png" alt="">
+        <div class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5.5 12.5 4 4 9-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="eyebrow eyebrow-dark"><span></span>Assessment received</p>
+        <h1 id="result-title">Thank you, <span id="result-name"></span>.</h1>
+        <p id="submission-message" class="result-text"></p>
+        <p class="result-note">You may now close this window or inform the invigilator.</p>
+        <button id="new-candidate" class="btn btn-ghost" type="button">Start a new candidate session</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>

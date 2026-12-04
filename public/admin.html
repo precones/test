@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1e1833">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | PRECON</title>
+    <link rel="icon" href="/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/admin.css">
+    <script src="/admin.js" defer></script>
+  </head>
+  <body>
+    <!-- ============ LOGIN ============ -->
+    <section id="login-view" class="login" hidden>
+      <div class="login-art" aria-hidden="true">
+        <div class="art-grid"></div>
+        <div class="art-copy">
+          <img src="/logo.png" alt="">
+          <p>PRECON ENGINEERING SERVICES</p>
+          <h2>Recruitment<br>control room.</h2>
+          <span>Results, live test monitoring and the question bank — in one place.</span>
+        </div>
+      </div>
+      <div class="login-side">
+        <div class="login-card">
+          <span class="login-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3M5 10h14v11H5V10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p class="kicker">Administrator</p>
+          <h1>Sign in</h1>
+          <p class="muted">Only the recruitment team should use this page.</p>
+          <form id="login-form">
+            <label for="admin-username">Username</label>
+            <input id="admin-username" name="username" type="text" autocomplete="username" maxlength="64" required>
+            <label for="admin-password">Password</label>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+            <button id="login-button" class="btn btn-primary btn-block" type="submit"><span>Sign in</span><span aria-hidden="true">→</span></button>
+            <p id="login-error" class="form-error" role="alert"></p>
+          </form>
+          <a class="back-link" href="/">← Back to candidate test page</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section id="dashboard-view" class="app" hidden>
+      <aside class="sidebar">
+        <a class="side-brand" href="/admin"><img src="/logo.png" alt=""><span>PRECON<small>ADMIN CONSOLE</small></span></a>
+        <nav class="side-nav" aria-label="Admin sections">
+          <button class="nav-item active" type="button" data-page="results">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Results</span>
+          </button>
+          <button class="nav-item" type="button" data-page="live">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a4.5 4.5 0 0 0 0 7M15.5 8.5a4.5 4.5 0 0 1 0 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Live monitor</span><b id="nav-live-count" class="nav-badge" hidden>0</b>
+          </button>
+          <button class="nav-item" type="button" data-page="questions">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Question bank</span>
+          </button>
+        </nav>
+        <div class="side-info">
+          <p>Candidate link</p>
+          <code id="candidate-link"></code>
+        </div>
+        <div class="side-user">
+          <span class="avatar" aria-hidden="true">A</span>
+          <div><strong id="admin-name">Administrator</strong><small>Recruitment team</small></div>
+          <button id="logout-button" class="icon-btn" type="button" aria-label="Sign out" title="Sign out"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- ===== RESULTS ===== -->
+        <section id="page-results" class="page">
+          <header class="page-head">
+            <div><p class="kicker">Workspace</p><h1>Assessment results</h1><p class="muted">Every submitted test, scored and ready to review.</p></div>
+            <div class="head-actions">
+              <button id="refresh-results" class="btn btn-ghost" type="button">Refresh</button>
+              <button id="export-button" class="btn btn-dark" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Export CSV</button>
+            </div>
+          </header>
+
+          <div class="stats">
+            <article class="stat"><p>Total submissions</p><strong id="stat-total">—</strong><small id="stat-week">—</small></article>
+            <article class="stat"><p>Submitted today</p><strong id="stat-today">—</strong><small>Since midnight</small></article>
+            <article class="stat"><p>Average score</p><strong id="stat-average">—</strong><small>Across filtered results</small></article>
+            <article class="stat"><p>Highest score</p><strong id="stat-highest">—</strong><small>Best performance</small></article>
+            <button class="stat stat-live" type="button" data-goto="live"><p><span class="dot"></span>Taking test now</p><strong id="stat-live">—</strong><small>Open live monitor →</small></button>
+          </div>
+
+          <div class="insights">
+            <article class="panel">
+              <div class="panel-head"><h2>Section performance</h2><span class="muted small">Average % correct</span></div>
+              <div id="section-bars" class="hbars"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h2>Score distribution</h2><span class="muted small">Candidates per band</span></div>
+              <div id="band-bars" class="vbars"></div>
+            </article>
+          </div>
+
+          <article class="panel table-panel">
+            <div class="filters">
+              <label class="search"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="filter-search" type="search" maxlength="100" placeholder="Search name, college or department" aria-label="Search"></label>
+              <select id="filter-department" aria-label="Department"><option value="">All departments</option></select>
+              <label class="date-filter"><span>From</span><input id="filter-from" type="date" aria-label="From date"></label>
+              <label class="date-filter"><span>To</span><input id="filter-to" type="date" aria-label="To date"></label>
+              <select id="filter-sort" aria-label="Sort by">
+                <option value="recent">Newest first</option>
+                <option value="score">Highest score</option>
+                <option value="lowest">Lowest score</option>
+                <option value="name">Name A–Z</option>
+              </select>
+              <button id="clear-filters" class="link-btn" type="button">Clear</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Candidate</th><th>Department</th><th>Test date</th><th>Score</th><th class="th-sections">Sections</th><th>Time</th><th>Tab switches</th><th>Submitted</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody id="submission-rows"></tbody>
+              </table>
+            </div>
+            <div id="empty-state" class="empty" hidden><strong>No submissions found</strong><p>Try a different search or filter, or check back when candidates finish their test.</p></div>
+            <div class="table-foot">
+              <span id="results-count" class="muted small">—</span>
+              <div class="pager"><button id="previous-page" type="button" aria-label="Previous page">←</button><span id="page-label">Page 1 of 1</span><button id="next-page" type="button" aria-label="Next page">→</button></div>
+            </div>
+            <p id="dashboard-error" class="form-error" role="alert"></p>
+          </article>
+        </section>
+
+        <!-- ===== LIVE ===== -->
+        <section id="page-live" class="page" hidden>
+          <header class="page-head">
+            <div><p class="kicker">Workspace</p><h1>Live monitor</h1><p class="muted">Candidates currently taking the test. Updates every 5 seconds.</p></div>
+            <div class="head-actions"><span class="live-pill"><span class="dot"></span><span id="live-updated">Connecting…</span></span></div>
+          </header>
+          <div class="live-summary">
+            <article class="stat"><p>In progress</p><strong id="live-total">0</strong></article>
+            <article class="stat"><p>Average progress</p><strong id="live-progress">0%</strong></article>
+            <article class="stat"><p>Tab-switch alerts</p><strong id="live-alerts">0</strong></article>
+            <article class="stat"><p>Not responding</p><strong id="live-offline">0</strong></article>
+          </div>
+          <article class="panel">
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Candidate</th><th>Department</th><th>System IP</th><th>Progress</th><th>Time left</th><th>Tab switches</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody id="live-rows"></tbody>
+              </table>
+            </div>
+            <div id="live-empty" class="empty" hidden><strong>No one is taking the test right now</strong><p>Candidates appear here as soon as they start.</p></div>
+            <p id="live-error" class="form-error" role="alert"></p>
+          </article>
+          <p class="muted small note">Tests are submitted automatically when time runs out — even if the candidate's browser is closed. Use <b>Submit now</b> to end a test early, or <b>Cancel</b> to discard a test started with wrong details.</p>
+        </section>
+
+        <!-- ===== QUESTIONS ===== -->
+        <section id="page-questions" class="page" hidden>
+          <header class="page-head">
+            <div><p class="kicker">Workspace</p><h1>Question bank</h1><p class="muted">50 questions in 5 sections. Each candidate sees them in a different order with shuffled options.</p></div>
+          </header>
+          <div id="question-bank" class="bank"></div>
+        </section>
+      </main>
+    </section>
+
+    <!-- ============ DETAIL DRAWER ============ -->
+    <dialog id="submission-dialog" class="drawer" aria-labelledby="detail-name">
+      <header class="drawer-head">
+        <div><p class="kicker">Submission</p><h2 id="detail-name"></h2><p id="detail-sub" class="muted"></p></div>
+        <div class="drawer-actions">
+          <button id="print-detail" class="btn btn-ghost btn-sm" type="button">Print</button>
+          <button id="delete-detail" class="btn btn-danger btn-sm" type="button">Delete</button>
+          <button id="close-dialog" class="icon-btn" type="button" aria-label="Close">×</button>
+        </div>
+      </header>
+      <div class="drawer-body">
+        <div class="detail-top">
+          <div class="ring" id="detail-ring"><span id="detail-percent">0%</span><small id="detail-score">0 / 50</small></div>
+          <dl id="detail-facts" class="facts"></dl>
+        </div>
+        <h3>Section results</h3>
+        <div id="detail-sections" class="hbars"></div>
+        <div class="answers-head">
+          <h3>Answers</h3>
+          <div id="answer-filter" class="seg" role="tablist">
+            <button type="button" class="active" data-filter="all">All</button>
+            <button type="button" data-filter="wrong">Wrong</button>
+            <button type="button" data-filter="unanswered">Unanswered</button>
+            <button type="button" data-filter="correct">Correct</button>
+          </div>
+        </div>
+        <div id="detail-answers" class="answers"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
